@@ -1,12 +1,13 @@
-<html>
+<!DOCTYPE html>
+<html lang="fr">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        @vite('resources/js/app.js')
-        <x-inertia::head />
+        <meta name="description" content="ACTION VITALE — Centre de formation professionnelle et structure de projets. CATA-AFRIQUE 2027.">
+        @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+        @inertiaHead
     </head>
-    <body>
-        <x-inertia::app />
-        <x-inertia::app id="custom-app-id" />
+    <body class="antialiased">
+        @inertia
     </body>
 </html>

@@ -1,8 +1,139 @@
-@import "tailwindcss";
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* ============================================================
+   ACTION VITALE — Design System CSS
+   Tailwind v4 : variables via @theme
+   ============================================================ */
 
+@import "tailwindcss";
+
+/* Polices */
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+
+/* Sources Tailwind v4 (chemins relatifs au fichier CSS) */
+@source "../js/**/*.{js,jsx}";
+
+/* ============================================================
+   THÈME — couleurs, fonts, rayons, ombres
+   ============================================================ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  /* Polices */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  /* Couleurs ACTION VITALE */
+  --color-navy-900: #071B4D;
+  --color-navy-700: #0B2A6E;
+  --color-blue-500: #1E4FBF;
+  --color-orange-500: #F26A1B;
+  --color-orange-400: #FF8A3D;
+  --color-yellow-500: #FDB515;
+  --color-yellow-400: #FFD04D;
+  --color-gold-500: #D4A017;
+  --color-purple-500: #7B2FBE;
+  --color-av-bg: #F4F7FC;
+  --color-av-white: #FFFFFF;
+  --color-av-text: #1F2937;
+  --color-av-muted: #6B7280;
+
+  /* Rayons */
+  --radius-card: 1rem;
+  --radius-card-lg: 1.25rem;
+  --radius-btn: 9999px;
+
+  /* Ombres */
+  --shadow-card: 0 4px 24px 0 rgba(7,27,77,0.10);
+  --shadow-card-hover: 0 8px 32px 0 rgba(7,27,77,0.18);
 }
+
+/* ============================================================
+   VARIABLES CSS GLOBALES
+   ============================================================ */
+:root {
+  --av-navy-900: #071B4D;
+  --av-navy-700: #0B2A6E;
+  --av-blue-500: #1E4FBF;
+  --av-orange-500: #F26A1B;
+  --av-orange-400: #FF8A3D;
+  --av-yellow-500: #FDB515;
+  --av-gold-500: #D4A017;
+  --av-purple-500: #7B2FBE;
+  --av-bg: #F4F7FC;
+  --av-white: #FFFFFF;
+  --av-text: #1F2937;
+  --av-muted: #6B7280;
+}
+
+/* ============================================================
+   BASE GLOBALE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--av-bg);
+  color: var(--av-text);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ============================================================
+   UTILITAIRES PERSONNALISÉS
+   ============================================================ */
+
+/* Dégradés */
+.gradient-orange {
+  background: linear-gradient(135deg, #F26A1B 0%, #FF8A3D 100%);
+}
+.gradient-navy {
+  background: linear-gradient(135deg, #071B4D 0%, #0B2A6E 100%);
+}
+.gradient-gold {
+  background: linear-gradient(135deg, #D4A017 0%, #FDB515 100%);
+}
+
+/* Section title avec filets orange */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #F26A1B;
+  border-radius: 2px;
+}
+
+/* Carrousel filières : masquer scrollbar */
+.filiere-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.filiere-scroll::-webkit-scrollbar { display: none; }
+
+/* Focus */
+:focus-visible {
+  outline: 3px solid #F26A1B;
+  outline-offset: 2px;
+}
+
+/* Utilitaires de shadow personnalisés */
+.shadow-card {
+  box-shadow: 0 4px 24px 0 rgba(7,27,77,0.10);
+}
+.shadow-card-hover {
+  box-shadow: 0 8px 32px 0 rgba(7,27,77,0.18);
+}
+
+/* Radius cartes */
+.rounded-card { border-radius: 1rem; }
+.rounded-card-lg { border-radius: 1.25rem; }
+.rounded-btn { border-radius: 9999px; }
