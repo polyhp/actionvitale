@@ -54,7 +54,7 @@ createInertiaApp({
     if (!page) {
       console.error(`[Inertia] Page introuvable : "${name}". Pages disponibles :`, Object.keys(pages));
     }
-    return page;
+    return page?.default ?? page;
   },
 
   setup({ el, App, props }) {

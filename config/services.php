@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'fedapay' => [
+        'env'        => env('FEDAPAY_ENV', 'sandbox'),
+        'public_key' => env('FEDAPAY_PUBLIC_KEY'),
+        'secret_key' => env('FEDAPAY_SECRET_KEY'),
+    ],
+
 ];

@@ -1,14 +1,30 @@
 // resources/js/Layouts/AppLayout.jsx
-// Layout principal : Topbar + Navbar + {children} + CtaBand + Footer
+// Layout principal : TopProgressBar + Topbar + Navbar + {children} + CtaBand + Footer
 
+import { useEffect, useState } from 'react';
+import { router } from '@inertiajs/react';
 import Topbar from '../Components/layout/Topbar';
 import Navbar from '../Components/layout/Navbar';
 import CtaBand from '../Components/layout/CtaBand';
 import Footer from '../Components/layout/Footer';
+import { TopProgressBar } from '../Components/ui/ActionLoader';
 
 export default function AppLayout({ children }) {
+  const [navigating, setNavigating] = useState(false);
+
+  useEffect(() => {
+    const offStart = router.on('start', () => setNavigating(true));
+    const offFinish = router.on('finish', () => setNavigating(false));
+    return () => {
+      offStart();
+      offFinish();
+    };
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-av-bg">
+      <TopProgressBar active={navigating} />
+
       {/* Barre supérieure informations */}
       <Topbar />
 

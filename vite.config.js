@@ -15,11 +15,11 @@ export default defineConfig({
         react(),
     ],
     server: {
-        host: '127.0.0.1',   // Force IPv4 strictement
+        host: '0.0.0.0',
         port: 5173,
-        hmr: {
-            host: '127.0.0.1',
-            port: 5173,
-        },
+        strictPort: true,
+        cors: true,
+        origin: 'http://192.168.100.38:5173',   // votre IP
+        hmr: { host: '192.168.100.38' },
     },
 })

@@ -4,6 +4,7 @@
 import { Head } from '@inertiajs/react';
 import AppLayout from '../Layouts/AppLayout';
 import Container from '../Components/ui/Container';
+import HeroBanner from '../Components/home/HeroBanner';
 import FilieresSection from '../Components/home/FilieresSection';
 import WhyChooseCard from '../Components/home/WhyChooseCard';
 import FlagshipProjects from '../Components/home/FlagshipProjects';
@@ -11,11 +12,15 @@ import StatsCard from '../Components/home/StatsCard';
 import ServicesSection from '../Components/home/ServicesSection';
 import NewsSection from '../Components/home/NewsSection';
 import PartnersSection from '../Components/home/PartnersSection';
+import GalerieSection from '../Components/home/GalerieSection';
 
 export default function Home() {
   return (
     <>
       <Head title="CATA-AFRIQUE 2027 | ACTION VITALE" />
+
+      {/* ── BANNIÈRE PRINCIPALE SOUS LE HEADER ────────────────── */}
+      <HeroBanner />
 
       {/* ── SECTION 1 : Filières de formation ─────────────────── */}
       <FilieresSection />
@@ -49,6 +54,9 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      {/* ── SECTION 4 : Galerie ───────────────────────────────── */}
+      <GalerieSection />
     </>
   );
 }

@@ -23,11 +23,11 @@ export const NAV_ITEMS = [
     ],
   },
   {
-    label: 'Centre de formation', href: '/formation',
+    label: 'Centre de formation', href: '/formations',
     children: [
-      { label: 'Nos filières', href: '/formation/filieres' },
+      { label: 'Nos filières', href: '/formations' },
       { label: 'Calendrier', href: '/formation/calendrier' },
-      { label: 'Inscription', href: '/formation/inscription' },
+      { label: 'Inscription', href: '/inscription' },
     ],
   },
   {
